@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreditScope — Credit Risk Intelligence</title>
+  <meta name="description" content="Evaluate borrower profiles using calibrated machine learning and data-driven risk analysis." />
+
+  <!-- Four-level Typography Stack: Humanica (Brand Display), Manrope (Headings), IBM Plex Sans (Body), IBM Plex Mono (Figures) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- A. Navigation -->
+  <header class="site-header" id="top">
+    <div class="header-inner container">
+      <a href="#top" class="brand" aria-label="CreditScope Home">
+        <span class="brand-wordmark">CreditScope</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#overview" class="nav-link is-active">Overview</a>
+        <a href="#assessment" class="nav-link">Assessment</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#insights" class="nav-link">Insights</a>
+        <a href="#methodology" class="nav-link">Methodology</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-indicator" id="systemStatus" title="API health status">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-text" id="statusText">Checking…</span>
+        </div>
+        <a href="#assessment" class="btn btn-primary btn-nav nav-cta">Get started</a>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation menu">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileMenu" aria-label="Mobile navigation" hidden>
+      <div class="mobile-nav-inner container">
+        <a href="#overview" class="mobile-nav-link">Overview</a>
+        <a href="#assessment" class="mobile-nav-link">Assessment</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="#insights" class="mobile-nav-link">Insights</a>
+        <a href="#methodology" class="mobile-nav-link">Methodology</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#assessment" class="btn btn-primary btn-block mobile-cta">Get started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- B. Editorial Hero Section -->
+    <section class="hero-section" id="overview">
+      <div class="container">
+        <div class="hero-editorial-header">
+          <h1 class="brand-display-title">CREDIT SCOPE</h1>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h2 class="hero-title">Understand Credit Risk.<br />Make Smarter Decisions.</h2>
+            <p class="hero-subtitle">
+              Evaluate borrower profiles using machine learning and data-driven risk analysis. Get interpretable assessments and actionable insights to support better lending decisions.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#assessment" class="btn btn-primary btn-lg">Start Assessment</a>
+              <a href="#methodology" class="btn btn-secondary btn-lg">Explore Methodology</a>
+            </div>
+
+            <div class="hero-benchmarks" id="heroBenchmarks">
+              <div class="benchmark-item">
+                <span class="benchmark-val" id="bmCleanedRows">31,522</span>
+                <span class="benchmark-lbl">Cleaned records</span>
+              </div>
+              <div class="benchmark-item">
+                <span class="benchmark-val" id="bmBaseRate">21.59%</span>
+                <span class="benchmark-lbl">Overall default rate</span>
+              </div>
+              <div class="benchmark-item">
+                <span class="benchmark-val" id="bmThreshold">69.52%</span>
+                <span class="benchmark-lbl">Decision threshold</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="visual-panel">
+              <div class="visual-header">
+                <div>
+                  <h3>Default rate by loan grade</h3>
+                  <p class="visual-desc">Observed charge-off rates across 31,522 cleaned loans, compared against the 21.59% portfolio baseline.</p>
+                </div>
+                <span class="visual-legend">
+                  <span class="legend-dash" aria-hidden="true"></span>
+                  <span>21.6% base rate</span>
+                </span>
+              </div>
+
+              <div class="svg-chart-wrap" id="heroGradeChartWrap">
+                <svg id="heroGradeSvg" class="chart-svg" viewBox="0 0 480 250" role="img" aria-label="Default rate by loan grade A through G with 21.59% overall default rate reference line"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Assessment Form -->
+    <section class="section section-alt" id="assessment">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Underwriting desk</p>
+          <h2 class="section-title">Borrower Risk Assessment</h2>
+          <p class="section-desc">Enter applicant financial, loan, and credit bureau parameters to compute calibrated default probability, model sensitivity, and underwriting recommendations.</p>
+        </div>
+
+        <div class="preset-toolbar">
+          <span class="preset-label">Sample profiles</span>
+          <div class="preset-buttons">
+            <button type="button" class="btn btn-preset" data-preset="low">Low-risk example</button>
+            <button type="button" class="btn btn-preset" data-preset="medium">Medium-risk example</button>
+            <button type="button" class="btn btn-preset" data-preset="high">High-risk example</button>
+          </div>
+        </div>
+
+        <form class="assessment-form" id="riskForm" novalidate>
+          <div class="form-grid">
+
+            <!-- 1. Borrower Information -->
+            <fieldset class="form-section">
+              <legend class="form-legend">
+                <span class="legend-num">01</span>
+                <span class="legend-title">Borrower Information</span>
+              </legend>
+              <div class="fieldset-content">
+                <div class="form-group">
+                  <label for="person_age" class="form-label">Applicant age <span class="req" aria-hidden="true">*</span></label>
+                  <div class="input-wrapper">
+                    <input type="number" id="person_age" name="person_age" class="form-input" min="20" max="94" step="1" value="30" required aria-describedby="age-hint age-error" />
+                    <span class="input-affix">yrs</span>
+                  </div>
+                  <span class="field-hint" id="age-hint">Valid range: 20 to 94 years</span>
+                  <span class="field-error" id="age-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="person_income" class="form-label">Annual income <span class="req" aria-hidden="true">*</span></label>
+                  <div class="input-wrapper">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="person_income" name="person_income" class="form-input has-prefix" min="4000" max="2000000" step="500" value="65000" required aria-describedby="income-hint income-error" />
+                  </div>
+                  <span class="field-hint" id="income-hint">Valid range: $4,000 to $2,000,000</span>
+                  <span class="field-error" id="income-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="person_home_ownership" class="form-label">Home ownership <span class="req" aria-hidden="true">*</span></label>
+                  <select id="person_home_ownership" name="person_home_ownership" class="form-select" required aria-describedby="home-error">
+                    <option value="RENT">Rent</option>
+                    <option value="MORTGAGE" selected>Mortgage</option>
+                    <option value="OWN">Own (outright)</option>
+                    <option value="OTHER">Other</option>
+                  </select>
+                  <span class="field-error" id="home-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="person_emp_length" class="form-label">Employment length <span class="req" aria-hidden="true">*</span></label>
+                  <div class="input-wrapper">
+                    <input type="number" id="person_emp_length" name="person_emp_length" class="form-input" min="0" max="60" step="0.5" value="6" required aria-describedby="emp-hint emp-error" />
+                    <span class="input-affix">yrs</span>
+                  </div>
+                  <span class="field-hint" id="emp-hint">Cannot exceed applicant age</span>
+                  <span class="field-error" id="emp-error" role="alert"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 2. Loan Details -->
+            <fieldset class="form-section">
+              <legend class="form-legend">
+                <span class="legend-num">02</span>
+                <span class="legend-title">Loan Details</span>
+              </legend>
+              <div class="fieldset-content">
+                <div class="form-group">
+                  <label for="loan_intent" class="form-label">Loan purpose <span class="req" aria-hidden="true">*</span></label>
+                  <select id="loan_intent" name="loan_intent" class="form-select" required aria-describedby="intent-error">
+                    <option value="PERSONAL">Personal</option>
+                    <option value="EDUCATION" selected>Education</option>
+                    <option value="MEDICAL">Medical</option>
+                    <option value="VENTURE">Venture</option>
+                    <option value="HOMEIMPROVEMENT">Home improvement</option>
+                    <option value="DEBTCONSOLIDATION">Debt consolidation</option>
+                  </select>
+                  <span class="field-error" id="intent-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="loan_grade" class="form-label">Loan grade <span class="req" aria-hidden="true">*</span></label>
+                  <select id="loan_grade" name="loan_grade" class="form-select" required aria-describedby="grade-error">
+                    <option value="A">Grade A (prime)</option>
+                    <option value="B" selected>Grade B (standard)</option>
+                    <option value="C">Grade C (moderate)</option>
+                    <option value="D">Grade D (subprime)</option>
+                    <option value="E">Grade E (high risk)</option>
+                    <option value="F">Grade F (speculative)</option>
+                    <option value="G">Grade G (substantial risk)</option>
+                  </select>
+                  <span class="field-error" id="grade-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="loan_amnt" class="form-label">Requested loan amount <span class="req" aria-hidden="true">*</span></label>
+                  <div class="input-wrapper">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="loan_amnt" name="loan_amnt" class="form-input has-prefix" min="500" max="35000" step="500" value="12000" required aria-describedby="amount-hint amount-error" />
+                  </div>
+                  <span class="field-hint" id="amount-hint">Valid range: $500 to $35,000</span>
+                  <span class="field-error" id="amount-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="loan_int_rate" class="form-label">Interest rate <span class="opt">(optional)</span></label>
+                  <div class="input-wrapper">
+                    <input type="number" id="loan_int_rate" name="loan_int_rate" class="form-input" min="5.42" max="23.22" step="0.01" value="10.50" aria-describedby="rate-hint rate-error" />
+                    <span class="input-affix">%</span>
+                  </div>
+                  <span class="field-hint" id="rate-hint">5.42% to 23.22%. Leave blank to impute median (10.99%).</span>
+                  <span class="field-error" id="rate-error" role="alert"></span>
+                </div>
+
+                <div class="derived-ratio-box">
+                  <div class="dr-header">
+                    <span class="dr-title">Loan-to-income ratio</span>
+                    <span class="dr-val" id="liveDtiDisplay">18.46%</span>
+                  </div>
+                  <div class="dr-bar-track">
+                    <div class="dr-bar-fill" id="liveDtiBar" style="width: 22.2%;"></div>
+                  </div>
+                  <span class="dr-caption">Computed server-side as loan divided by income (training max 83.0%).</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3. Credit History -->
+            <fieldset class="form-section">
+              <legend class="form-legend">
+                <span class="legend-num">03</span>
+                <span class="legend-title">Credit History</span>
+              </legend>
+              <div class="fieldset-content">
+                <div class="form-group">
+                  <label for="cb_person_default_on_file" class="form-label">Previous default on file <span class="req" aria-hidden="true">*</span></label>
+                  <select id="cb_person_default_on_file" name="cb_person_default_on_file" class="form-select" required aria-describedby="default-error">
+                    <option value="N" selected>No (clean bureau record)</option>
+                    <option value="Y">Yes (historical default recorded)</option>
+                  </select>
+                  <span class="field-error" id="default-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="cb_person_cred_hist_length" class="form-label">Credit history length <span class="req" aria-hidden="true">*</span></label>
+                  <div class="input-wrapper">
+                    <input type="number" id="cb_person_cred_hist_length" name="cb_person_cred_hist_length" class="form-input" min="2" max="30" step="1" value="7" required aria-describedby="cred-hint cred-error" />
+                    <span class="input-affix">yrs</span>
+                  </div>
+                  <span class="field-hint" id="cred-hint">Valid range: 2 to 30 years (cannot exceed age)</span>
+                  <span class="field-error" id="cred-error" role="alert"></span>
+                </div>
+              </div>
+            </fieldset>
+
+          </div>
+
+          <div class="form-alert" id="formAlert" role="alert" hidden></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-text">Analyze Credit Risk</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <!-- D. Results Dashboard (Centerpiece) -->
+        <div class="results-container" id="resultsSection" aria-live="polite" hidden>
+          <div class="results-card">
+            <div class="results-header">
+              <div>
+                <p class="results-eyebrow">Assessment result</p>
+                <div class="score-display">
+                  <span class="score-number" id="resProbability">0.0%</span>
+                  <div class="score-meta">
+                    <span class="score-label">Estimated probability of default</span>
+                    <span class="score-note">Calibrated statistical estimate, not a credit score</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="results-header-right">
+                <div class="risk-badge" id="resRiskBadge">
+                  <span class="badge-icon" id="badgeIcon" aria-hidden="true"></span>
+                  <span class="badge-text" id="resCategory">Analyzing…</span>
+                </div>
+                <div class="threshold-callout">
+                  <span>Decision threshold:</span>
+                  <strong id="resThresholdText">69.52%</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Signature Probability Scale -->
+            <div class="risk-scale-block">
+              <div class="scale-header">
+                <span class="scale-title">Calibrated probability scale</span>
+                <span class="scale-legend-txt" id="scaleLegendText">Low (&lt; 21.6%) &middot; Medium display band (21.6%–69.5%) &middot; High (&ge; 69.5%)</span>
+              </div>
+
+              <div class="risk-track-wrap">
+                <div class="risk-track">
+                  <div class="track-seg seg-low" id="segLow" style="width: 21.59%;">
+                    <span class="seg-label">Low Risk</span>
+                  </div>
+                  <div class="track-seg seg-med" id="segMed" style="width: 47.93%;">
+                    <span class="seg-label">Medium (Display Band)</span>
+                  </div>
+                  <div class="track-seg seg-high" id="segHigh" style="width: 30.48%;">
+                    <span class="seg-label">High Risk</span>
+                  </div>
+                </div>
+
+                <div class="track-marker" id="markerBase" style="left: 21.59%;">
+                  <div class="marker-line"></div>
+                  <div class="marker-tag" id="markerBaseTag">Base 21.6%</div>
+                </div>
+                <div class="track-marker" id="markerThresh" style="left: 69.52%;">
+                  <div class="marker-line"></div>
+                  <div class="marker-tag" id="markerThreshTag">Threshold 69.5%</div>
+                </div>
+
+                <div class="borrower-pin" id="borrowerPin" style="left: 0%;">
+                  <div class="pin-head">
+                    <span class="pin-val" id="pinValue">0%</span>
+                  </div>
+                  <div class="pin-pointer"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Assessment Summary -->
+            <div class="results-summary-box">
+              <h3 class="box-title">Assessment summary</h3>
+              <p class="summary-text" id="resSummaryText">Assessment summary will appear here.</p>
+            </div>
+
+            <!-- Key Factors & Recommendations -->
+            <div class="results-split-grid">
+              <div class="results-subsection">
+                <div class="subsection-header">
+                  <h3 class="subsection-title">Model sensitivity factors</h3>
+                  <p class="subsection-caption">Batched what-if sensitivity (&ge; 0.5 pp). Reflects model sensitivity, not proven causation.</p>
+                </div>
+                <div class="factors-grid" id="keyFactorsGrid">
+                  <div class="empty-state">No parameter shift &ge; 0.5 pp observed for this profile.</div>
+                </div>
+              </div>
+
+              <div class="results-subsection">
+                <div class="subsection-header">
+                  <h3 class="subsection-title">Recommendations</h3>
+                  <p class="subsection-caption">Synthesized from model re-scoring, debt checks, and risk band protocol.</p>
+                </div>
+                <div class="recommendations-list" id="recommendationsList"></div>
+              </div>
+            </div>
+
+            <div class="results-notes-box" id="resultsNotesBox">
+              <h4 class="notes-heading">Calibration and range notes</h4>
+              <ul class="notes-list" id="resNotesList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. How It Works — 4-Step Editorial Sequence -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Pipeline</p>
+          <h2 class="section-title">How CreditScope Works</h2>
+          <p class="section-desc">Four sequential stages transform raw applicant attributes into calibrated default probabilities and model-backed underwriting guidance.</p>
+        </div>
+
+        <ol class="pipeline-timeline">
+          <li class="pipeline-step">
+            <div class="step-index">01</div>
+            <h3 class="step-title">Borrower Information</h3>
+            <p class="step-text">Applicant financial, employment, and credit bureau inputs are validated against verified training ranges and cross-field rules.</p>
+          </li>
+
+          <li class="pipeline-step">
+            <div class="step-index">02</div>
+            <h3 class="step-title">Data Processing</h3>
+            <p class="step-text">Loan-to-income ratio is derived server-side. Categorical columns are one-hot encoded and omitted interest rates are imputed at 10.99%.</p>
+          </li>
+
+          <li class="pipeline-step">
+            <div class="step-index">03</div>
+            <h3 class="step-title">Machine Learning Prediction</h3>
+            <p class="step-text">A tuned XGBoost ensemble wrapped in 5-fold sigmoid Platt calibration outputs a calibrated posterior probability of default.</p>
+          </li>
+
+          <li class="pipeline-step">
+            <div class="step-index">04</div>
+            <h3 class="step-title">Risk Assessment and Recommendations</h3>
+            <p class="step-text">Batched what-if borrower variants are re-scored alongside direct debt checks to surface concrete adjustments that reduce default risk.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- E. Insights & Analytics (Varied Native SVG Visualizations) -->
+    <section class="section section-alt" id="insights">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Portfolio analytics</p>
+          <h2 class="section-title">Cleaned Dataset Insights</h2>
+          <p class="section-desc">Empirical distributions computed directly from the 31,522 cleaned lending records.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Cleaned records</span>
+            <span class="stat-value" id="insightRowCount">31,522</span>
+            <span class="stat-sub">Deduplicated and filtered</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Observed defaults</span>
+            <span class="stat-value" id="insightDefaults">6,807</span>
+            <span class="stat-sub">Historical charge-offs</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Base default rate</span>
+            <span class="stat-value" id="insightBaseRate">21.59%</span>
+            <span class="stat-sub">Dashed reference line</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Decision threshold</span>
+            <span class="stat-value" id="insightThreshold">69.52%</span>
+            <span class="stat-sub">High Risk boundary</span>
+          </div>
+        </div>
+
+        <div class="insights-layout">
+          <!-- Native SVG Chart 1: Loan Intent (Horizontal Bar SVG with dashed base rate) -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Default rate by loan purpose</h3>
+                <p class="chart-subtitle">Charge-off rate across six borrower intent categories vs. 21.59% base rate</p>
+              </div>
+              <span class="chart-unit mono">% default</span>
+            </div>
+            <div class="svg-chart-wrap">
+              <svg id="svgLoanIntent" class="chart-svg" viewBox="0 0 520 240" role="img" aria-label="Horizontal bar chart of default rate by loan purpose"></svg>
+            </div>
+          </div>
+
+          <!-- Native SVG Chart 2: Income Tier (Vertical Column SVG with dashed base rate) -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Default rate by annual income</h3>
+                <p class="chart-subtitle">Observed default incidence across income brackets vs. 21.59% base rate</p>
+              </div>
+              <span class="chart-unit mono">% default</span>
+            </div>
+            <div class="svg-chart-wrap">
+              <svg id="svgIncomeTier" class="chart-svg" viewBox="0 0 520 240" role="img" aria-label="Column chart of default rate by annual income tier"></svg>
+            </div>
+          </div>
+
+          <!-- Variation 3: Home Ownership Ranked List -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Home ownership breakdown</h3>
+                <p class="chart-subtitle">Loan volume and observed default rate by housing status</p>
+              </div>
+              <span class="chart-unit mono">n = 31,522</span>
+            </div>
+            <div class="ranked-list" id="chartHomeOwnership">
+              <div class="chart-loading">Loading ownership distribution…</div>
+            </div>
+          </div>
+
+          <!-- Variation 4: Principal Exposure Table -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Principal exposure tiers</h3>
+                <p class="chart-subtitle">Loan count and default rate segmented by requested principal</p>
+              </div>
+              <span class="chart-unit mono">USD tiers</span>
+            </div>
+            <div class="table-responsive">
+              <table class="insights-table" id="tableLoanTier">
+                <thead>
+                  <tr>
+                    <th scope="col">Loan amount</th>
+                    <th scope="col" class="num-col">Loans</th>
+                    <th scope="col" class="num-col">Default rate</th>
+                  </tr>
+                </thead>
+                <tbody id="tableLoanTierBody">
+                  <tr><td colspan="3" class="chart-loading">Loading exposure tiers…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Methodology -->
+    <section class="section" id="methodology">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Empirical governance</p>
+          <h2 class="section-title">Methodology and Hold-Out Metrics</h2>
+          <p class="section-desc">Dataset cleaning rules, model architecture, calibrated decision boundary, and recomputed out-of-sample metrics.</p>
+        </div>
+
+        <div class="methodology-grid">
+          <div class="methodology-main">
+            <div class="methodology-card">
+              <h3 class="card-title">Recomputed hold-out evaluation</h3>
+              <p class="card-desc">The original training notebook did not record post-calibration metrics for the final calibrated model. Metrics below were recomputed on the notebook's exact hold-out split (80/20 train/test, <code>random_state=42</code>, <code>stratify=y</code>, 6,305 test rows and 1,362 defaults) at the saved <code>0.6952</code> threshold.</p>
+
+              <div class="table-responsive">
+                <table class="metrics-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Metric</th>
+                      <th scope="col">Score</th>
+                      <th scope="col">Underwriting significance</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>ROC-AUC</strong></td>
+                      <td><code class="metric-val">0.9525</code></td>
+                      <td>Strong rank-ordering discrimination across thresholds.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Accuracy</strong></td>
+                      <td><code class="metric-val">93.88%</code></td>
+                      <td>Overall concordance on the stratified hold-out split.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Precision (@ 0.6952)</strong></td>
+                      <td><code class="metric-val">96.65%</code></td>
+                      <td>Under 3.4% false alarms among High Risk classifications.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Recall (@ 0.6952)</strong></td>
+                      <td><code class="metric-val">74.23%</code></td>
+                      <td>Identifies 74.2% of actual defaulters at the saved cut-off.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>F1-Score</strong></td>
+                      <td><code class="metric-val">0.8397</code></td>
+                      <td>Harmonic balance of precision and recall.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-caption">Label: <em>recomputed on the notebook's hold-out split</em>.</p>
+            </div>
+
+            <div class="methodology-card">
+              <h3 class="card-title">Risk band specification</h3>
+              <p class="card-desc">The underlying model is a binary classifier. CreditScope maps probabilities against two empirical landmarks without inventing arbitrary cut-offs:</p>
+              <ul class="methodology-list">
+                <li><strong>High Risk (&ge; 69.52%):</strong> Probability meets or exceeds the saved classification threshold (binary prediction <code>1</code>).</li>
+                <li><strong>Medium Risk (21.59% to 69.51%):</strong> An underwriting display band, not a third model class, spanning probabilities at or above the portfolio base default rate yet below the decision threshold.</li>
+                <li><strong>Low Risk (&lt; 21.59%):</strong> Probability falls below the cleaned portfolio baseline default rate.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="methodology-sidebar">
+            <div class="audit-card">
+              <h4 class="audit-title">Dataset and training summary</h4>
+              <dl class="audit-list">
+                <div class="audit-item">
+                  <dt>Raw dataset rows</dt>
+                  <dd>32,581 (7,108 defaults)</dd>
+                </div>
+                <div class="audit-item">
+                  <dt>After deduplication</dt>
+                  <dd>32,416 (7,089 defaults)</dd>
+                </div>
+                <div class="audit-item">
+                  <dt>Cleaned dataset</dt>
+                  <dd>31,522 (6,807 defaults)</dd>
+                </div>
+                <div class="audit-item">
+                  <dt>5-fold CV ROC-AUC</dt>
+                  <dd>0.871 LogReg vs 0.939 XGB</dd>
+                </div>
+                <div class="audit-item">
+                  <dt>Class weight</dt>
+                  <dd>3.63 (scale_pos_weight)</dd>
+                </div>
+                <div class="audit-item">
+                  <dt>Hyperparameter tuning</dt>
+                  <dd>150 randomized iterations</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="audit-card">
+              <h4 class="audit-title">Notebook threshold bug note</h4>
+              <p class="audit-text">In notebook cell 54, F1 was originally computed as <code>2 * (precisions - recalls) / (precisions + recalls)</code> (subtraction instead of multiplication), causing printed cell output to show threshold 1.00. The saved <code>best_threshold.pkl</code> (<code>0.6952</code>) is valid and preserved unchanged.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. About & Disclaimer -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-header">
+            <h2 class="about-title">About CreditScope</h2>
+            <span class="about-tag mono">Decision support system</span>
+          </div>
+          <p class="about-text">
+            CreditScope pairs calibrated gradient-boosted credit scoring with batched what-if sensitivity analysis so underwriting teams can inspect risk drivers transparently and evaluate concrete loan adjustments before extending credit.
+          </p>
+
+          <div class="disclaimer-callout" role="note">
+            <div class="disclaimer-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <div class="disclaimer-content">
+              <strong>Underwriting disclaimer</strong>
+              <p>This application provides machine-learning-based risk assessments for informational and decision-support purposes. Predictions should not be treated as the sole basis for lending decisions.</p>
+            </div>
+          </div>
+
+          <div class="about-meta">
+            <span>FastAPI, XGBoost 3.4.1, Scikit-learn 1.6.1, Vanilla HTML/CSS/JS</span>
+            <span>Calibrated binary risk engine</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">CreditScope</span>
+        <span class="footer-copy">&copy; 2026 CreditScope</span>
+      </div>
+      <div class="footer-links">
+        <a href="#overview" class="footer-link">Overview</a>
+        <a href="#assessment" class="footer-link">Assessment</a>
+        <a href="#insights" class="footer-link">Insights</a>
+        <a href="#methodology" class="footer-link">Methodology</a>
+        <a href="#top" class="footer-link">Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
